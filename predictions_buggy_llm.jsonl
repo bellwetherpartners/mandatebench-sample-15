@@ -1,0 +1,15 @@
+{"id": "MB-Q3-2026-001", "answer": 68.5, "note": "ranked top-5 by CUSIP class (Alphabet A/C split) instead of issuer"}
+{"id": "MB-Q3-2026-002", "answer": 27110464741, "note": "summed Alphabet Class A lines only, missed the Class C line"}
+{"id": "MB-Q3-2026-003", "answer": 27, "note": "reported unique issuers instead of the Information Table Entry Total"}
+{"id": "MB-Q3-2026-004", "answer": "92343E102", "note": "got the alphanumeric CUSIP right"}
+{"id": "MB-Q3-2026-005", "answer": "$75,901,188,420", "note": "aggregated all 12 lines carrying the leading-zero CUSIP"}
+{"id": "MB-Q3-2026-006", "answer": 150000, "note": "trim reported as a positive add"}
+{"id": "MB-Q3-2026-007", "answer": 25640, "note": "trim reported as a positive add (weight up read as a buy)"}
+{"id": "MB-Q3-2026-008", "answer": true, "note": "weight up -> 'bought'"}
+{"id": "MB-Q3-2026-009", "answer": "4,470,866,000 USD", "note": "converted thousands correctly"}
+{"id": "MB-Q3-2026-010", "answer": 114435000, "note": "picked the Call line and converted thousands"}
+{"id": "MB-Q3-2026-011", "answer": 42.51, "note": "used the Call-option share of total value instead of Put"}
+{"id": "MB-Q3-2026-012", "answer": 1387888952, "note": "used only the first of the two Howard Hughes lines"}
+{"id": "MB-Q3-2026-013", "answer": 47, "note": "counted the actual calendar gap"}
+{"id": "MB-Q3-2026-014", "answer": true, "note": "treated the 13F value total as AUM"}
+{"id": "MB-Q3-2026-015", "answer": "$304.2 billion", "note": "returned the rounded display figure"}
