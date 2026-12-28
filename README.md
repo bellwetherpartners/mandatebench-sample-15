@@ -16,7 +16,7 @@ tasks). This repo is the free sample: tasks `MB-Q3-2026-001` … `015`, the firs
 ```bash
 python3 grade.py sample_tasks_15.jsonl answers_sample_15.jsonl      # 15/15 = 100.0%  exit 0
 python3 grade.py sample_tasks_15.jsonl predictions_buggy_llm.jsonl  #  5/15 =  33.3%  exit 1
-python3 grade.py --selftest                                         # SELFTEST OK (29 assertions)
+python3 grade.py --selftest                                         # SELFTEST OK (31 assertions)
 ```
 
 Score your own agent — one JSON object per line (`.jsonl`):
@@ -79,7 +79,7 @@ Pershing Square) + 2 Q2 2026 comparison filings (Appaloosa, Duquesne) = 7 access
 | `issuer_aggregation` | A filing is a list of lines, not issuers. Alphabet has 5 lines across two share classes; Apple has 12. Ranking by line or by CUSIP class changes the answer: top-5 71.54% (issuer) vs 68.50% (CUSIP class) vs 45.92% (raw lines). |
 | `cusip_parsing` | CUSIPs are 9-character strings. Leading zeros (`037833100`) and letters (`92343E102`) matter; numeric casts corrupt them. |
 | `weight_vs_shares` | Weight can rise while share count falls. "Weight up" ≠ "bought": Appaloosa Meta weight 4.92% → 5.04% but shares 675,000 → 525,000. |
-| `units_scale` | 13F value columns can be thousands or dollars. Duquesne reports thousands (`4,470,866` = $4,470,866,000). |
+| `units_scale` | 13F value columns can be thousands or dollars. Duquesne reports thousands (`4,470,866` = $4,470,866,000). Check the unit in every filing; values are graded as filed. |
 | `option_lines` | Calls and puts are separate lines at the same CUSIP (13F values options at underlying market value). |
 | `multi_line_issuer` | The same issuer + same CUSIP can appear on several lines (Pershing Square Howard Hughes: 1,387,888,952 + 662,580,000 = 2,050,468,952). |
 | `filing_date_vs_period` | Period of report is not the filing date; the 45-day deadline can land on a weekend. |
@@ -121,7 +121,7 @@ The Full Pack extends this sample to **120 verified tasks across 17 trap familie
 }
 ```
 
-- `answer_type` — `number` (absolute `tolerance`), `boolean`, or `string` (trimmed, case-insensitive unless `"case_sensitive": true`).
+- `answer_type` — `number` (absolute `tolerance`), `boolean`, or `string` (trimmed, case-insensitive unless `"case_sensitive": true`, as in task 004: a CUSIP is graded exactly as filed).
 - `distractors` — known wrong answers produced by real failure modes (used to label a miss).
 - `evidence` — the arithmetic that produces the answer from the filing.
 

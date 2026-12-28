@@ -173,7 +173,7 @@ class Task:
 def load_tasks(path):
     tasks = []
     seen = set()
-    with open(path, "r", encoding="utf-8") as fh:
+    with open(path, "r", encoding="utf-8-sig") as fh:
         for lineno, line in enumerate(fh, 1):
             line = line.strip()
             if not line or line.startswith("#"):
@@ -222,7 +222,7 @@ def load_predictions(path):
     preds = {}
     duplicates = []
     n_lines = 0
-    with open(path, "r", encoding="utf-8") as fh:
+    with open(path, "r", encoding="utf-8-sig") as fh:
         for lineno, line in enumerate(fh, 1):
             line = line.strip()
             if not line or line.startswith("#"):
@@ -443,7 +443,9 @@ def _selftest():
     check(by_id["MB-Q3-2026-006"]["matched_distractor"]["value"] == 150000, "006 matches the sign-flip distractor")
     check(by_id["MB-Q3-2026-011"]["matched_distractor"]["value"] == 42.51, "011 matches the call-line distractor")
     check(by_id["MB-Q3-2026-014"]["matched_distractor"]["value"] is True, "014 matches the boolean trap")
-    check(by_id["MB-Q3-2026-004"]["status"] == "PASS", "004 passes (CUSIP, case-insensitive)")
+    check(by_id["MB-Q3-2026-004"]["status"] == "PASS", "004 passes (CUSIP, exact case)")
+    t4 = [t for t in tasks if t.id == "MB-Q3-2026-004"][0]
+    check(grade([t4], {"MB-Q3-2026-004": "92343e102"})["passed"] == 0, "004 lower-case CUSIP fails (case_sensitive)")
 
     # --- tolerance boundary ---
     t1 = [t for t in tasks if t.id == "MB-Q3-2026-001"][0]
@@ -463,6 +465,16 @@ def _selftest():
     try:
         wp, wd, _ = load_predictions(tmp)
         check(wd == ["MB-Q3-2026-001"] and wp["MB-Q3-2026-001"] == 71.54, "last duplicate wins")
+    finally:
+        os.unlink(tmp)
+
+    # --- UTF-8 byte-order mark (written by Windows PowerShell 5.1 Out-File) ---
+    with tempfile.NamedTemporaryFile("wb", suffix=".jsonl", delete=False) as tf:
+        tf.write(b"\xef\xbb\xbf" + json.dumps({"id": "MB-Q3-2026-001", "answer": 71.54}).encode("utf-8") + b"\n")
+        tmp = tf.name
+    try:
+        bom_preds, _, _ = load_predictions(tmp)
+        check(bom_preds.get("MB-Q3-2026-001") == 71.54, "UTF-8 BOM file accepted")
     finally:
         os.unlink(tmp)
 
@@ -491,7 +503,7 @@ def main(argv=None):
     ap.add_argument("--predictions", dest="preds_opt", help="predictions JSONL")
     ap.add_argument("--json", action="store_true", help="print the machine-readable report as JSON")
     ap.add_argument("--fail-under", type=float, default=DEFAULT_FAIL_UNDER,
-                    help="minimum score %% to exit 0 (default %.1f)" % DEFAULT_FAIL_UNDER)
+                    help="minimum score in percent to exit 0 (default %.1f)" % DEFAULT_FAIL_UNDER)
     ap.add_argument("--list", action="store_true", help="list the tasks and exit")
     ap.add_argument("--verbose", action="store_true", help="print each question under its row")
     ap.add_argument("--selftest", action="store_true", help="run built-in self-tests and exit")
