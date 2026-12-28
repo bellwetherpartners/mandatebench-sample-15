@@ -1,0 +1,25 @@
+# MandateBench Research
+
+> Deterministic edge-case test suites for AI investing agents and the software that reads SEC filings. Every task has one ground-truth answer derived from the raw filing, plus a labelled distractor for each common agent error. Independent research label of Bellwether Partners · New York, New York.
+
+## Products
+
+- [MandateBench — Filing-Agent Grader · Q3 2026 Full Pack — $299 one-time](https://bellwetherpartners.gumroad.com/l/mandatebench): 120 verified SEC Form 13F question–answer tasks, 17 trap families, 24 public EDGAR filings, deterministic grade.py runner (Python 3 standard library only, no API keys, no network, no LLM judge). Instant ZIP.
+- [Guardrail & Edge-Case Audit — $1,000 flat · 7-day sprint](mailto:research@mandatebench.com?subject=Guardrail%20Audit%20%241%2C000%20scope%20request): 30 custom deterministic tasks built around your agent (up to 10 public EDGAR filings, up to 2 form types), red-team failure report, and grade.py runner handoff. No system access, no data access, no credentials.
+- [Free 15-task sample + grader](https://github.com/bellwetherpartners/mandatebench-sample-15): tasks MB-Q3-2026-001…015, grade.py, answer files. Runs offline in 10 seconds.
+- [13F Trap Check](https://bellwetherpartners.net/tools/13f-trap-check/): three real traps from Berkshire Hathaway, Appaloosa and Duquesne filings. No sign-up, zero tracking.
+
+## Numbers
+
+- 120 verified tasks · 17 trap families · 24 SEC EDGAR Form 13F filings · 9 filers
+- Gold answer file: 120/120 = 100.0% (exit 0)
+- Mock buggy baseline: 5/120 = 4.2% (exit 1) — a shipped file with planted errors, not a measurement of any real model
+- grade.py --selftest: 29 assertions OK
+
+## Contact
+
+- research@mandatebench.com
+- https://mandatebench.com/
+- https://bellwetherpartners.net/
+
+Engineering evaluation data only — not investment, legal or tax advice; not a certification; not affiliated with or endorsed by the U.S. Securities and Exchange Commission.
