@@ -97,7 +97,7 @@ The Full Pack extends this sample to **120 verified tasks across 17 trap familie
 - Verified baselines that ship in the pack: mock perfect answers **120/120 = 100.0%** (exit 0);
   mock buggy baseline **5/120 = 4.2%** (exit 1), every miss mapped to a labelled distractor.
 - Same JSONL schema and the same `grade.py` grader.
-- Instant download, one-time purchase: **https://bellwetherpartners.gumroad.com/l/mandatebench**
+- Instant download, one-time purchase: **[MandateBench Full Pack on Gumroad](https://bellwetherpartners.gumroad.com/l/mandatebench?utm_source=github&utm_medium=readme&utm_campaign=sample15)**
 - The free sample here is tasks 001–015 only. The Full Pack contains the remaining 105 tasks
   (016–120), the 17-family coverage and the full provenance document.
 
