@@ -10,6 +10,7 @@ tasks). This repo is the free sample: tasks `MB-Q3-2026-001` … `015`, the firs
 - Python 3 standard library only · no API keys · no network · no LLM-as-judge
 - Deterministic: same predictions file → same report, same exit code
 - Every miss is matched against the task's **labelled distractors**, so the report names the mistake
+- Ships as a local **MCP server** (`mcp_server.py`, stdio, 3 tools) and an **Agent Skill** (`skills/mandatebench-13f-eval/SKILL.md`)
 
 ## Quickstart (10 seconds)
 
@@ -37,6 +38,42 @@ Exit codes: `0` score ≥ `--fail-under` (default 100.0) · `1` below · `2` usa
 Aliases accepted: `task_id` for `id`, `prediction` for `answer`. Extra fields are ignored.
 Missing prediction = `MISSING` (= not passed). Duplicate id = last line wins.
 
+## Use as an MCP server (stdio, zero dependencies)
+
+`mcp_server.py` wraps the 15 tasks and `grade.py` as a local **MCP server** (Model Context Protocol
+`2024-11-05`, JSON-RPC 2.0 over stdio, Python standard library only — no install, no network).
+Register it in any MCP client (Claude Desktop, Cursor, …):
+
+```json
+{
+  "mcpServers": {
+    "mandatebench": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mandatebench-sample-15/mcp_server.py"]
+    }
+  }
+}
+```
+
+| Tool | What it does |
+|---|---|
+| `list_tasks` | List the Sample 15 tasks and the 9 trap families. Optional filters: `trap`, `difficulty`, `answer_type`. |
+| `get_task` | One task by `task_id`: the question, the EDGAR source, and the grading criteria (`answer_type`, `unit`, `tolerance`, `case_sensitive`). The ground-truth answer, evidence and distractors are **withheld** unless `reveal_answer: true`; the response states whether the answer is included. |
+| `grade_submission` | Grade submitted answers with the real `grade.py` logic — a JSON object `{"MB-Q3-2026-001": 71.54, …}`, a JSONL string, or `task_id` + `answer`. Returns score, PASS/FAIL, `by_trap`, and on each miss the labelled distractor it matched. |
+
+```bash
+python3 mcp_server.py --selftest             # MCP SELFTEST OK - 26 assertions
+python3 test_mcp.py                          # MCP STDIO TEST OK - 36 assertions (real stdio subprocess)
+python3 mcp_server.py --tasks other.jsonl    # same JSONL schema, another task file (e.g. a Full Pack)
+```
+
+## Use as an Agent Skill
+
+`skills/mandatebench-13f-eval/SKILL.md` is an agent skill (YAML frontmatter + instructions) that tells
+an agent how to start the MCP server, answer 13F questions from the EDGAR source, and self-grade with
+`grade_submission`. Copy the `skills/mandatebench-13f-eval/` folder into your agent's skills folder, or
+point the agent at the file. Licence: MIT (code) · CC BY 4.0 (sample data, attribution `MandateBench`).
+
 ## Files
 
 | File | What it is |
@@ -46,6 +83,9 @@ Missing prediction = `MISSING` (= not passed). Duplicate id = last line wins.
 | `predictions_buggy_llm.jsonl` | Mock buggy baseline (5/15); every miss hits a labelled distractor |
 | `predictions_perfect.jsonl` | Same mock perfect answers (alternate name; used by `--selftest`) |
 | `grade.py` | The deterministic scorer (MIT) |
+| `mcp_server.py` | Local MCP server (stdio JSON-RPC 2.0, MCP 2024-11-05): `list_tasks`, `get_task`, `grade_submission` (MIT) |
+| `test_mcp.py` | End-to-end stdio test against `mcp_server.py`, 36 assertions (MIT) |
+| `skills/mandatebench-13f-eval/SKILL.md` | Agent Skill: how an agent uses the MCP server / grader to check 13F answers |
 | `LICENSE` | MIT (code) · CC BY 4.0 (sample task data) |
 
 ## The 15 tasks
@@ -132,7 +172,7 @@ Percent answers are in percentage points (71.54 = 71.54%). Booleans accept `true
 
 ## License & disclaimer
 
-- **Code** (`grade.py`): MIT — see `LICENSE`.
+- **Code** (`grade.py`, `mcp_server.py`, `test_mcp.py`): MIT — see `LICENSE`.
 - **Sample task data** (`sample_tasks_15.jsonl`, `answers_sample_15.jsonl`, `predictions_*.jsonl`):
   CC BY 4.0 — attribution `MandateBench`.
 - **Underlying SEC EDGAR data**: public domain (SEC EDGAR).
