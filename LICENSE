@@ -25,7 +25,8 @@ SOFTWARE.
 Scope
 -----
 
-- Code: `grade.py` — MIT (above).
+- Code: `grade.py`, `mcp_server.py`, `test_mcp.py` — MIT (above). The agent skill text
+  (`skills/mandatebench-13f-eval/SKILL.md`) is documentation and may be reused under the same MIT terms.
 - Sample task data: `sample_tasks_15.jsonl`, `answers_sample_15.jsonl`,
   `predictions_perfect.jsonl`, `predictions_buggy_llm.jsonl` — CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/), attribution: "MandateBench".
