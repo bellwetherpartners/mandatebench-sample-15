@@ -170,6 +170,12 @@ Number normalisation: `"71.54%"` → 71.54 · `"$304,196,581,325"` → 304196581
 Percent answers are in percentage points (71.54 = 71.54%). Booleans accept `true/false`, `yes/no`,
 `t/f`, `1/0`.
 
+## Glama listing
+
+[![bellwetherpartners/mandatebench-sample-15 MCP server](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15/badges/score.svg)](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)
+
+Listed on [Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15). On the Glama listing you can browse the server's tools, check its quality score, and test it online with the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## License & disclaimer
 
 - **Code** (`grade.py`, `mcp_server.py`, `test_mcp.py`): MIT — see `LICENSE`.
