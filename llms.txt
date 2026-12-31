@@ -15,7 +15,7 @@
 - 120 verified tasks · 17 trap families · 24 SEC EDGAR Form 13F filings · 9 filers
 - Gold answer file: 120/120 = 100.0% (exit 0)
 - Mock buggy baseline: 5/120 = 4.2% (exit 1) — a shipped file with planted errors, not a measurement of any real model
-- grade.py --selftest: 29 assertions OK
+- grade.py --selftest: 31 assertions OK
 
 ## Contact
 
