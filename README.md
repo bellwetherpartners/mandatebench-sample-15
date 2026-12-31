@@ -67,6 +67,18 @@ python3 test_mcp.py                          # MCP STDIO TEST OK - 36 assertions
 python3 mcp_server.py --tasks other.jsonl    # same JSONL schema, another task file (e.g. a Full Pack)
 ```
 
+### Docker
+
+```bash
+docker build -t mandatebench-sample-15 .
+docker run --rm -i mandatebench-sample-15                        # stdio MCP server
+docker run --rm mandatebench-sample-15 python3 -u mcp_server.py --selftest   # optional in-container self-test
+```
+
+`python:3.12-slim`, non-root runtime user, stdlib only, no secrets, no network. The image copies
+only the files the server reads (`mcp_server.py`, `grade.py`, `sample_tasks_15.jsonl` and the two
+`--selftest` baselines) and speaks MCP over stdin/stdout — nothing is exposed.
+
 ## Use as an Agent Skill
 
 `skills/mandatebench-13f-eval/SKILL.md` is an agent skill (YAML frontmatter + instructions) that tells
@@ -86,7 +98,10 @@ point the agent at the file. Licence: MIT (code) · CC BY 4.0 (sample data, attr
 | `mcp_server.py` | Local MCP server (stdio JSON-RPC 2.0, MCP 2024-11-05): `list_tasks`, `get_task`, `grade_submission` (MIT) |
 | `test_mcp.py` | End-to-end stdio test against `mcp_server.py`, 36 assertions (MIT) |
 | `skills/mandatebench-13f-eval/SKILL.md` | Agent Skill: how an agent uses the MCP server / grader to check 13F answers |
-| `LICENSE` | MIT (code) · CC BY 4.0 (sample task data) |
+| `Dockerfile` | Container image for the MCP server: `python:3.12-slim`, non-root user, stdio, no deps (MIT) |
+| `glama.json` | Glama maintainer metadata |
+| `LICENSE` | MIT licence for the code |
+| `DATA_LICENSE.md` | Licence scope: CC BY 4.0 attribution for the sample data and sample-only notice |
 
 ## The 15 tasks
 
@@ -180,10 +195,11 @@ Listed on [Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-s
 
 ## License & disclaimer
 
-- **Code** (`grade.py`, `mcp_server.py`, `test_mcp.py`): MIT — see `LICENSE`.
+- **Code** (`grade.py`, `mcp_server.py`, `test_mcp.py`, `Dockerfile`): MIT — see `LICENSE`.
 - **Sample task data** (`sample_tasks_15.jsonl`, `answers_sample_15.jsonl`, `predictions_*.jsonl`):
   CC BY 4.0 — attribution `MandateBench`.
 - **Underlying SEC EDGAR data**: public domain (SEC EDGAR).
+- The scope, CC BY 4.0 attribution and sample-only notice live in `DATA_LICENSE.md`; both files apply together.
 
 **Not investment, legal, accounting, or tax advice.** MandateBench is an engineering evaluation
 artifact: questions and answers about public SEC Form 13F filings, for testing software that reads
