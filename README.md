@@ -190,6 +190,8 @@ Percent answers are in percentage points (71.54 = 71.54%). Booleans accept `true
 ## Glama listing
 
 [![bellwetherpartners/mandatebench-sample-15 MCP server](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15/badges/score.svg)](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e)
+
 
 Listed on [Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15). On the Glama listing you can browse the server's tools, check its quality score, and test it online with the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
