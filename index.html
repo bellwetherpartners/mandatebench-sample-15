@@ -461,6 +461,33 @@ python3 grade.py --selftest
   </div>
 </section>
 
+<section class="sec" id="real-models">
+  <div class="wrap">
+    <span class="eyebrow">04 · Real models · December 31, 2026</span>
+    <h2>Two real models, three runs each</h2>
+    <p class="lead">Asked for Berkshire’s combined Alphabet value ($36,374,651,401 in the filing), GPT-6 Luna gave three different wrong totals: $30.70B, $34.16B and $34.31B.</p>
+    <div class="proof">
+      <div class="pcard">
+        <span class="tag">OpenClaw app · medium reasoning</span>
+        <h3>GPT-6 Luna: 11, 10, 13 of 14</h3>
+        <p>One unreadable answer in run two counted as wrong.</p>
+      </div>
+      <div class="pcard">
+        <span class="tag">Hermes Agent · free model</span>
+        <h3>Solar Mini 4.5: 13, 13, 14 of 14</h3>
+        <p>Same questions, same filing tables, same grader.</p>
+      </div>
+      <a class="pcard" href="https://github.com/bellwetherpartners/mandatebench-sample-15" rel="noopener">
+        <span class="tag">Free · offline</span>
+        <h3>Run your own agent</h3>
+        <p>The tasks, the answers and the public <code>grade.py</code> are in the free sample.</p>
+        <span class="go">Open the repo →</span>
+      </a>
+    </div>
+    <p class="fine" style="margin-top:18px">How we ran it: 14 of the 15 free tasks. We left out the Citadel question because its 16,527-line table was too long to paste. Each question was sent alone with the full filing table in the prompt, answers hidden, with no calculator, code or web, then graded with the public grade.py. This is one small sample with three runs. It measures the app plus the model and does not rank models in general.</p>
+  </div>
+</section>
+
 <section class="contact" aria-label="Contact MandateBench">
   <div class="wrap">
     <div>
