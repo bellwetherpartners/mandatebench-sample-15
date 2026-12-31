@@ -128,6 +128,8 @@ Pershing Square) + 2 Q2 2026 comparison filings (Appaloosa, Duquesne) = 7 access
 
 ## Full Pack — 120 tasks, $299 one-time
 
+One-time US$299 · one-seat commercial licence for your company · 14-day refund if the data does not match the datasheet · Terms: https://mandatebench.com/terms/
+
 The Full Pack extends this sample to **120 verified tasks across 17 trap families**, built from
 **24 public SEC EDGAR Form 13F filings** (including a Q3 2026 Form 13F-HR/A RESTATEMENT,
 `amendment_supersession`, `mandate_compliance`, `top5_concentration`, `quarter_over_quarter`,
