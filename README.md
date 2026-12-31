@@ -1,24 +1,122 @@
-# MandateBench — Sample 15 · SEC Form 13F filing-agent grader
+# MandateBench — Sample 15: grade any AI agent on SEC Form 13F filings
 
-**15 verified question–answer tasks + one deterministic grader for AI agents that read SEC Form 13F filings.**
+**Free local MCP server: 15 verified tasks from real SEC Form 13F filings + one deterministic grader. Point your agent at it and get a PASS/FAIL score with the exact trap it fell into — no API key, no network, no LLM-as-judge.**
 
-Every task is derived from a real public SEC EDGAR Form 13F-HR filing (Q3 2026, period of report
-2026-09-30, filed 2026-11-12 to 2026-11-16 — plus two Q2 2026 filings for the quarter-over-quarter
-tasks). This repo is the free sample: tasks `MB-Q3-2026-001` … `015`, the first 15 of the
-**120-task Q3 2026 Full Pack**.
+Rule-based, not model-graded: the scorer is plain Python (stdlib only) and **31 self-test assertions** pin its behaviour (`python3 grade.py --selftest` → `SELFTEST OK - 31 assertions`). Same answers in → same score and exit code out, on any machine — so it works as a CI gate, not a vibe check.
+
+- **3 MCP tools** — `list_tasks` · `get_task` · `grade_submission` · **9 trap families** · MIT code, CC BY 4.0 sample data · Python 3 stdlib only, no pip installs
+- Ships as a local **stdio MCP server** (`mcp_server.py`), an **Agent Skill** (`skills/mandatebench-13f-eval/SKILL.md`) and a CLI grader (`grade.py`)
+
+## Install in 60 seconds
+
+**Claude Desktop — one click.** Download
+[`mandatebench-sample-15.mcpb`](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb) (v0.1.0, 35 KB) and open it in Claude Desktop. Requires Python 3.10+. SHA-256 `b76b4f77ebe759b1548d78ac7983df06018e7e63223bdfef2b6bb8f876e9d6eb`. The same bundle is in the Official MCP Registry as `io.github.bellwetherpartners/mandatebench-mcp`.
+
+**Cursor · Claude Desktop · any JSON-config MCP client** — clone, then paste:
+
+```bash
+git clone https://github.com/bellwetherpartners/mandatebench-sample-15.git
+```
+
+```json
+{
+  "mcpServers": {
+    "mandatebench": {
+      "command": "python3",
+      "args": ["/absolute/path/to/mandatebench-sample-15/mcp_server.py"]
+    }
+  }
+}
+```
+
+→ `claude_desktop_config.json` (Claude Desktop → Settings → Developer → Edit Config) or `~/.cursor/mcp.json` (Cursor → Settings → MCP). Point `args` at your clone.
+
+**OpenClaw** — add the same stdio server to `~/.openclaw/openclaw.json`:
+
+```bash
+openclaw mcp add mandatebench --command python3 --arg /absolute/path/to/mandatebench-sample-15/mcp_server.py
+```
+
+or directly in config:
+
+```json5
+{ mcp: { servers: { mandatebench: { command: "python3", args: ["/absolute/path/to/mandatebench-sample-15/mcp_server.py"] } } } }
+```
+
+**Check it works (2 seconds, no client needed):**
+
+```bash
+python3 mcp_server.py --selftest   # MCP SELFTEST OK - 26 assertions
+```
+
+## What you get back
+
+`list_tasks` with `{"trap": "cusip_parsing"}` returns JSON per task — question, trap family, difficulty, answer type, unit:
+
+```json
+{ "benchmark": "MandateBench — Sample 15 · SEC Form 13F filing-agent grader",
+  "total_tasks": 15, "returned": 2, "filters": { "trap": "cusip_parsing" },
+  "available_traps": ["cusip_parsing", "exact_dollar_vs_rounded", "filing_date_vs_period",
+                      "issuer_aggregation", "multi_line_issuer", "option_lines",
+                      "units_scale", "value_not_aum", "weight_vs_shares"],
+  "tasks": [ { "id": "MB-Q3-2026-004", "trap": "cusip_parsing", "difficulty": "medium",
+               "answer_type": "string", "unit": "cusip",
+               "question": "In Berkshire Hathaway's Q3 2026 Form 13F-HR information table … what is the 9-character CUSIP identifier reported for VERISIGN …" }, … ] }
+```
+
+`grade_submission` (same grader as `python3 grade.py sample_tasks_15.jsonl predictions_buggy_llm.jsonl`) — real output on the bundled 5/15 buggy baseline, shortened to 12 lines:
+
+```text
+MandateBench · Filing-Agent Grader v0.1.0
+tasks: sample_tasks_15.jsonl | predictions: predictions_buggy_llm.jsonl
+
+#   ID              RESULT  TRAP                     EXPECTED               PREDICTED
+1   MB-Q3-2026-001  FAIL    issuer_aggregation       71.54 +/- 0.02         68.5
+    ! matched known trap answer 68.5 : top-5 ranked by CUSIP class instead of issuer …
+4   MB-Q3-2026-004  PASS    cusip_parsing            92343E102              92343E102
+9   MB-Q3-2026-009  PASS    units_scale              4470866000             4,470,866,000 USD
+12  MB-Q3-2026-012  FAIL    multi_line_issuer        2050468952             1387888952
+    ! matched known trap answer 1387888952 : first Howard Hughes line only (18,852,064 shares)
+15  MB-Q3-2026-015  FAIL    exact_dollar_vs_rounded  304196581325           $304.2 billion
+    ! matched known trap answer 304200000000 : the rounded $304.2 billion display figure
+
+TRAP BREAKDOWN (worst first)
+  issuer_aggregation       0/3    0.0%  FAIL
+  option_lines             1/2   50.0%  FAIL       #####
+  cusip_parsing            2/2  100.0%  PASS       ##########
+SCORE 5/15 = 33.3%  ->  FAIL (exit 1)
+```
+
+## Free sample vs Full Pack — what is $0 and what is $299
+
+| | **This repo — Sample 15 · $0** | **Full Pack · US$299 one-time** |
+|---|---|---|
+| Tasks | 15 (`MB-Q3-2026-001` … `015`) | 120 (these 15 + 105 more, `016` … `120`) |
+| Trap families | 9 | 17 |
+| Filings | 7 public SEC EDGAR Form 13F-HR accessions | 24 filings (incl. a Q3 2026 13F-HR/A restatement) |
+| Grader | `mcp_server.py` (3 tools) + `grade.py` + Agent Skill | Same JSONL schema, same `grade.py` |
+| Licence | Code MIT · sample data CC BY 4.0 | One-seat commercial licence · 14-day refund |
+| Where | Clone this repo — everything below is public | [mandatebench.com](https://mandatebench.com/) · [Gumroad](https://bellwetherpartners.gumroad.com/l/mandatebench) · [Terms](https://mandatebench.com/terms/) |
+
+Nothing in this repo is paywalled or time-limited: all 15 tasks, answers, labelled distractors and the grader are public under MIT / CC BY 4.0. The paid Full Pack is the remaining 105 tasks, the 17-family coverage and the full provenance document.
+
+## Listed & Verified On (7)
+
+- **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp)** — `io.github.bellwetherpartners/mandatebench-mcp` v0.1.0 · status `active`
+- **[Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)** — TDQS grade **A · 4.2/5.0** · MIT licence · 3 tools · Deploy enabled
+- **[HOL Registry](https://hol.org/registry/plugins/io.github.bellwetherpartners%2Fmandatebench-mcp)** — live listing (imported from the Official MCP Registry) · `hashgraph-online/awesome-ai-plugins` [PR #2396](https://github.com/hashgraph-online/awesome-ai-plugins/pull/2396) merged
+- **[TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e)** — indexed (PR #14202 merged)
+- **[awesome-mcp-servers (Sagargupta16)](https://github.com/Sagargupta16/awesome-mcp-servers)** — Finance section, [PR #2414](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2414) merged
+- **[mcpservers.org](https://mcpservers.org/servers/bellwetherpartners/mandatebench-sample-15)** — live listing
+- **[TradingAIHub](https://tradingaihub.com/tools/mandatebench-mcp/)** — live listing
+
+## What MandateBench is
+
+Every task is derived from a real public SEC EDGAR Form 13F-HR filing (Q3 2026, period of report 2026-09-30, filed 2026-11-12 to 2026-11-16 — plus two Q2 2026 filings for the quarter-over-quarter tasks). This repo is the free sample: tasks `MB-Q3-2026-001` … `015`, the first 15 of the **120-task Q3 2026 Full Pack**.
 
 - Python 3 standard library only · no API keys · no network · no LLM-as-judge
 - Deterministic: same predictions file → same report, same exit code
 - Every miss is matched against the task's **labelled distractors**, so the report names the mistake
-- Ships as a local **MCP server** (`mcp_server.py`, stdio, 3 tools) and an **Agent Skill** (`skills/mandatebench-13f-eval/SKILL.md`)
-
-## Listed & Verified On
-
-- **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp)** — `io.github.bellwetherpartners/mandatebench-mcp` v0.1.0 · status `active`
-- **[Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)** — release v0.1.0 · MIT licence (grade A) · 3 tools · Deploy enabled
-- **[TradingAIHub](https://tradingaihub.com/tools/mandatebench-mcp/)** — live listing
-- **[TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e)** — indexed (PR #14202 merged)
-- **[mcpservers.org](https://mcpservers.org/servers/bellwetherpartners/mandatebench-sample-15)** — live listing
 
 ## Quickstart (10 seconds)
 
@@ -51,7 +149,7 @@ Missing prediction = `MISSING` (= not passed). Duplicate id = last line wins.
 `mcp_server.py` wraps the 15 tasks and `grade.py` as a local **MCP server** (Model Context Protocol
 `2024-11-05`, JSON-RPC 2.0 over stdio, Python standard library only — no install, no network).
 
-### Install in Claude Desktop or Cursor
+### Install in Claude Desktop, Cursor or OpenClaw
 
 **Claude Desktop — one-click `.mcpb` (v0.1.0, 35 KB).** Download
 [`mandatebench-sample-15.mcpb`](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb)
@@ -74,6 +172,16 @@ The same bundle is registered in the Official MCP Registry as
     }
   }
 }
+```
+
+**OpenClaw** — `mcp.servers` in `~/.openclaw/openclaw.json`, or from the CLI:
+
+```bash
+openclaw mcp add mandatebench --command python3 --arg /absolute/path/to/mandatebench-sample-15/mcp_server.py
+```
+
+```json5
+{ mcp: { servers: { mandatebench: { command: "python3", args: ["/absolute/path/to/mandatebench-sample-15/mcp_server.py"] } } } }
 ```
 
 | Tool | What it does |
@@ -120,6 +228,8 @@ point the agent at the file. Licence: MIT (code) · CC BY 4.0 (sample data, attr
 | `test_mcp.py` | End-to-end stdio test against `mcp_server.py`, 36 assertions (MIT) |
 | `skills/mandatebench-13f-eval/SKILL.md` | Agent Skill: how an agent uses the MCP server / grader to check 13F answers |
 | `Dockerfile` | Container image for the MCP server: `python:3.12-slim`, non-root user, stdio, no deps (MIT) |
+| `server.json` | Official MCP Registry manifest (`io.github.bellwetherpartners/mandatebench-mcp`, `.mcpb` v0.1.0) |
+| `.cursor-plugin/plugin.json` · `mcp.json` | Cursor / Grok Build plugin manifest and stdio MCP config |
 | `glama.json` | Glama maintainer metadata |
 | `LICENSE` | MIT licence for the code |
 | `DATA_LICENSE.md` | Licence scope: CC BY 4.0 attribution for the sample data and sample-only notice |
@@ -164,7 +274,7 @@ Pershing Square) + 2 Q2 2026 comparison filings (Appaloosa, Duquesne) = 7 access
 
 ## Full Pack — 120 tasks, $299 one-time
 
-One-time US$299 · one-seat commercial licence for your company · 14-day refund if the data does not match the datasheet · Terms: https://mandatebench.com/terms/
+One-time US$299 · one-seat commercial licence for your company · 14-day refund if the data does not match the datasheet · Terms: https://mandatebench.com/terms/ · Product page: https://mandatebench.com/
 
 The Full Pack extends this sample to **120 verified tasks across 17 trap families**, built from
 **24 public SEC EDGAR Form 13F filings** (including a Q3 2026 Form 13F-HR/A RESTATEMENT,
