@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://mandatebench.com",
+    "displayName": "MandateBench",
+    "documentationUrl": "https://mandatebench.com/"
+  },
+  "entries": [{
+    "identifier": "urn:air:mandatebench.com:mandatebench-mcp:mcp",
+    "displayName": "MandateBench MCP",
+    "type": "application/mcp-server+json",
+    "url": "https://mandatebench.com/server.json",
+    "description": "Deterministic grader + 15 SEC 13F filing-agent tasks as a local stdio MCP server.",
+    "version": "0.1.0",
+    "tags": ["finance", "sec-edgar", "13f", "benchmark", "evaluation", "mcp"]
+  }]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bellwetherpartners/mandatebench-mcp",
+  "title": "MandateBench MCP",
+  "description": "Deterministic grader + 15 SEC 13F filing-agent tasks as a local stdio MCP server.",
+  "websiteUrl": "https://mandatebench.com/",
+  "repository": {
+    "url": "https://github.com/bellwetherpartners/mandatebench-sample-15",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb",
+      "fileSha256": "b76b4f77ebe759b1548d78ac7983df06018e7e63223bdfef2b6bb8f876e9d6eb",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
