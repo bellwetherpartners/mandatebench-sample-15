@@ -1,0 +1,23 @@
+{
+  "name": "mandatebench",
+  "displayName": "MandateBench — Sample 15",
+  "version": "0.1.0",
+  "description": "Deterministic grader and 15 verified SEC Form 13F filing-agent tasks as a local stdio MCP server (list_tasks, get_task, grade_submission) plus an Agent Skill. Python standard library only — no API key, no network.",
+  "author": {
+    "name": "Bellwether Partners",
+    "email": "research@mandatebench.com"
+  },
+  "homepage": "https://mandatebench.com/",
+  "repository": "https://github.com/bellwetherpartners/mandatebench-sample-15",
+  "license": "MIT",
+  "keywords": [
+    "finance",
+    "sec",
+    "13f",
+    "edgar",
+    "benchmark",
+    "evaluation",
+    "grading",
+    "mcp"
+  ]
+}
