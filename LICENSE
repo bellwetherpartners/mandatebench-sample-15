@@ -19,28 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Scope
------
-
-- Code: `grade.py`, `mcp_server.py`, `test_mcp.py` — MIT (above). The agent skill text
-  (`skills/mandatebench-13f-eval/SKILL.md`) is documentation and may be reused under the same MIT terms.
-- Sample task data: `sample_tasks_15.jsonl`, `answers_sample_15.jsonl`,
-  `predictions_perfect.jsonl`, `predictions_buggy_llm.jsonl` — CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/), attribution: "MandateBench".
-- Underlying SEC EDGAR data — public domain.
-
-Sample-only notice
-------------------
-
-This repository ships the free 15-task sample only (tasks MB-Q3-2026-001 to
-MB-Q3-2026-015). It does not include the remaining 105 tasks of the MandateBench
-Q3 2026 Full Pack (tasks 016-120) or the full provenance document, which are a
-separate commercial one-seat licence:
-https://bellwetherpartners.gumroad.com/l/mandatebench
-
-MandateBench is an engineering evaluation artifact. It is not investment,
-legal, accounting, or tax advice, and it is not affiliated with, endorsed by,
-or sponsored by the U.S. Securities and Exchange Commission.
