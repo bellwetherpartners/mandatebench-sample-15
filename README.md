@@ -12,6 +12,14 @@ tasks). This repo is the free sample: tasks `MB-Q3-2026-001` … `015`, the firs
 - Every miss is matched against the task's **labelled distractors**, so the report names the mistake
 - Ships as a local **MCP server** (`mcp_server.py`, stdio, 3 tools) and an **Agent Skill** (`skills/mandatebench-13f-eval/SKILL.md`)
 
+## Listed & Verified On
+
+- **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp)** — `io.github.bellwetherpartners/mandatebench-mcp` v0.1.0 · status `active`
+- **[Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)** — release v0.1.0 · MIT licence (grade A) · 3 tools · Deploy enabled
+- **[TradingAIHub](https://tradingaihub.com/tools/mandatebench-mcp/)** — live listing
+- **[TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e)** — indexed (PR #14202 merged)
+- **[mcpservers.org](https://mcpservers.org/servers/bellwetherpartners/mandatebench-sample-15)** — live listing
+
 ## Quickstart (10 seconds)
 
 ```bash
@@ -42,7 +50,20 @@ Missing prediction = `MISSING` (= not passed). Duplicate id = last line wins.
 
 `mcp_server.py` wraps the 15 tasks and `grade.py` as a local **MCP server** (Model Context Protocol
 `2024-11-05`, JSON-RPC 2.0 over stdio, Python standard library only — no install, no network).
-Register it in any MCP client (Claude Desktop, Cursor, …):
+
+### Install in Claude Desktop or Cursor
+
+**Claude Desktop — one-click `.mcpb` (v0.1.0, 35 KB).** Download
+[`mandatebench-sample-15.mcpb`](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb)
+from the [v0.1.0 release](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/tag/v0.1.0),
+then open the file in Claude Desktop and install it. Requires Python 3.10+. SHA-256
+`b76b4f77ebe759b1548d78ac7983df06018e7e63223bdfef2b6bb8f876e9d6eb`.
+The same bundle is registered in the Official MCP Registry as
+[`io.github.bellwetherpartners/mandatebench-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp).
+
+**Claude Desktop / Cursor — stdio JSON (any clone of this repo).** Paste this into
+`claude_desktop_config.json` (Claude Desktop → Settings → Developer → Edit Config) or
+`~/.cursor/mcp.json` (Cursor → Settings → MCP), and point `args` at your clone:
 
 ```json
 {
