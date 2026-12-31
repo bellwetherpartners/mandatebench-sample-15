@@ -285,7 +285,7 @@ footer .discl{max-width:880px}
             <li><b>17 trap families</b> — restatement supersession, CUSIP parsing, issuer aggregation, option lines, units, filing dates, exact dollars, concentration, mandate caps.</li>
             <li><b>grade.py</b> — deterministic scorer. Python 3 standard library only; no API keys, no network, no LLM-as-judge. Same predictions → same report, same exit code.</li>
             <li><b>CI gate ready</b> — <code>--fail-under 95</code> exit 0/1, <code>--json</code> machine-readable report; every miss matched to a labelled distractor.</li>
-            <li><b>Sources attached</b> — accession number and EDGAR link for every answer in <code>SOURCES_120.md</code>. Gold answer file 120/120 = 100.0% (exit 0); <code>grade.py --selftest</code> 29 assertions OK.</li>
+            <li><b>Sources attached</b> — accession number and EDGAR link for every answer in <code>SOURCES_120.md</code>. Gold answer file 120/120 = 100.0% (exit 0); <code>grade.py --selftest</code> 31 assertions OK.</li>
           </ul>
         </div>
         <aside class="buybox" aria-label="What is in the ZIP">
@@ -348,7 +348,7 @@ python3 grade.py sample_tasks_15.jsonl answers_sample_15.jsonl
 python3 grade.py sample_tasks_15.jsonl predictions_buggy_llm.jsonl
 <span class="g"># →  5/15 =  33.3%  exit 1</span>
 python3 grade.py --selftest
-<span class="g"># → SELFTEST OK (29 assertions)</span></code>
+<span class="g"># → SELFTEST OK (31 assertions)</span></code>
         </div>
       </div>
     </div>
