@@ -1,5 +1,7 @@
 # MandateBench — Sample 15: grade any AI agent on SEC Form 13F filings
 
+**Full Pack — 120 tasks · US$299 → https://mandatebench.com/**
+
 **Free local MCP server: 15 verified tasks from real SEC Form 13F filings + one deterministic grader. Point your agent at it and get a PASS/FAIL score with the exact trap it fell into — no API key, no network, no LLM-as-judge.**
 
 Rule-based, not model-graded: the scorer is plain Python (stdlib only) and **31 self-test assertions** pin its behaviour (`python3 grade.py --selftest` → `SELFTEST OK - 31 assertions`). Same answers in → same score and exit code out, on any machine — so it works as a CI gate, not a vibe check.
