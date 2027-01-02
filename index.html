@@ -95,7 +95,8 @@ nav.main a:hover{color:var(--gold)}
 .listed a{font:600 13.5px/1.4 var(--sans);letter-spacing:-.005em;color:var(--ivory-soft);text-decoration:none;border-bottom:1px solid rgba(200,168,94,.3);padding-bottom:2px;transition:color .15s,border-color .15s}
 .listed a:hover,.listed a:focus-visible{color:var(--gold-bright);border-color:var(--gold)}
 .listed em{font:500 9.5px/1.4 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--mute-2);white-space:nowrap}
-@media (max-width:600px){.listed .wrap{padding:16px 18px;gap:10px 18px}.listed ul{gap:8px 18px}.listed a{font-size:12.5px}}
+.listed em.grade{color:var(--gold-bright)}
+@media (max-width:600px){.listed .wrap{padding:16px 18px;gap:10px 18px}.listed ul{gap:8px 18px}.listed a{font-size:12.5px}.listed li{flex-wrap:wrap;row-gap:2px}.listed em{white-space:normal}}
 
 /* stat band */
 .stats{border-bottom:1px solid var(--line);background:var(--ink-2)}
@@ -180,6 +181,8 @@ section.sec .lead{font-size:18px;line-height:1.6;color:#C9C3B4;max-width:760px;m
 .pcard h3{font:800 22px/1.2 var(--sans);letter-spacing:-.02em;margin:0 0 8px;color:var(--ivory)}
 .pcard p{margin:0 0 18px;font-size:14.5px;line-height:1.55;color:var(--ivory-soft)}
 .pcard .go{margin-top:auto;font:600 11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-bright)}
+.repro{margin:18px 0 0;font:500 12.5px/1.7 var(--mono);letter-spacing:.01em;color:var(--mute)}
+.repro code{font:600 12.5px/1.7 var(--mono);color:var(--gold-bright);white-space:nowrap}
 
 /* who */
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px}
@@ -265,7 +268,7 @@ footer .discl{max-width:880px}
     <span class="k">Indexed &amp; listed on</span>
     <ul>
       <li><a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp" rel="noopener">Official MCP Registry</a><em>active</em></li>
-      <li><a href="https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15" rel="noopener">Glama</a><em>v0.1.0 · MIT · 3 tools</em></li>
+      <li><a href="https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15" rel="noopener">Glama</a><em class="grade">tool-quality grade A · 4.2/5.0 · Dec 31, 2026</em><em>v0.1.0 · MIT · 3 tools</em></li>
       <li><a href="https://tradingaihub.com/tools/mandatebench-mcp/" rel="noopener">TradingAIHub</a><em>live</em></li>
       <li><a href="https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e" rel="noopener">TensorBlock</a><em>indexed</em></li>
       <li><a href="https://mcpservers.org/servers/bellwetherpartners/mandatebench-sample-15" rel="noopener">mcpservers.org</a><em>live</em></li>
@@ -458,6 +461,7 @@ python3 grade.py --selftest
         <span class="go">Visit Bellwether Partners →</span>
       </a>
     </div>
+    <p class="repro">Reproduce in 2 seconds: <code>python3 grade.py --selftest</code> → 31 assertions; <code>python3 test_mcp.py</code> → 36 assertions over real stdio.</p>
   </div>
 </section>
 
