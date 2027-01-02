@@ -110,7 +110,7 @@ Nothing in this repo is paywalled or time-limited: all 15 tasks, answers, labell
 - **[TensorBlock MCP Index](https://www.tensorblock.co/mcp/servers/github-bellwetherpartners-mandatebench-sample-15-63758a0e)** — indexed (PR #14202 merged)
 - **[awesome-mcp-servers (Sagargupta16)](https://github.com/Sagargupta16/awesome-mcp-servers)** — Finance section, [PR #2414](https://github.com/Sagargupta16/awesome-mcp-servers/pull/2414) merged
 - **[mcpservers.org](https://mcpservers.org/servers/bellwetherpartners/mandatebench-sample-15)** — live listing
-- **[TradingAIHub](https://tradingaihub.com/tools/mandatebench-mcp/)** — live listing
+- **[TradingAIHub](https://tradingaihub.com/tools/mandatebench-mcp/)** — live listing · install via the v0.1.0 `.mcpb` release (SHA-256 published) or local stdio — no npm/PyPI package by design
 
 ## What MandateBench is
 
