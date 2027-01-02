@@ -1,6 +1,6 @@
 # MandateBench — Sample 15: grade any AI agent on SEC Form 13F filings
 
-**Full Pack — 120 tasks · US$299 → https://mandatebench.com/**
+**Full Pack — 120 tasks · US$299 → https://mandatebench.com/?utm_source=github&utm_medium=readme&utm_campaign=sample15**
 
 **Free local MCP server: 15 verified tasks from real SEC Form 13F filings + one deterministic grader. Point your agent at it and get a PASS/FAIL score with the exact trap it fell into — no API key, no network, no LLM-as-judge.**
 
@@ -12,7 +12,7 @@ Rule-based, not model-graded: the scorer is plain Python (stdlib only) and **31 
 ## Install in 60 seconds
 
 **Claude Desktop — one click.** Download
-[`mandatebench-sample-15.mcpb`](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb) (v0.1.0, 35 KB) and open it in Claude Desktop. Requires Python 3.10+. SHA-256 `b76b4f77ebe759b1548d78ac7983df06018e7e63223bdfef2b6bb8f876e9d6eb`. The same bundle is in the Official MCP Registry as `io.github.bellwetherpartners/mandatebench-mcp`.
+[`mandatebench-sample-15.mcpb`](https://github.com/bellwetherpartners/mandatebench-sample-15/releases/download/v0.1.0/mandatebench-sample-15.mcpb) (v0.1.0, 35 KB) and open it in Claude Desktop. Requires Python 3.10+ for the MCP bundle; grade.py needs Python 3.9+ (standard library only). SHA-256 `b76b4f77ebe759b1548d78ac7983df06018e7e63223bdfef2b6bb8f876e9d6eb`. The same bundle is in the Official MCP Registry as `io.github.bellwetherpartners/mandatebench-mcp`.
 
 **Cursor · Claude Desktop · any JSON-config MCP client** — clone, then paste:
 
@@ -98,11 +98,11 @@ SCORE 5/15 = 33.3%  ->  FAIL (exit 1)
 | Filings | 7 public SEC EDGAR Form 13F-HR accessions | 24 filings (incl. a Q3 2026 13F-HR/A restatement) |
 | Grader | `mcp_server.py` (3 tools) + `grade.py` + Agent Skill | Same JSONL schema, same `grade.py` |
 | Licence | Code MIT · sample data CC BY 4.0 | One-seat commercial licence · 14-day refund |
-| Where | Clone this repo — everything below is public | [mandatebench.com](https://mandatebench.com/) · [Gumroad](https://bellwetherpartners.gumroad.com/l/mandatebench) · [Terms](https://mandatebench.com/terms/) |
+| Where | Clone this repo — everything below is public | [mandatebench.com](https://mandatebench.com/?utm_source=github&utm_medium=readme&utm_campaign=sample15) · [Gumroad](https://bellwetherpartners.gumroad.com/l/mandatebench?utm_source=github&utm_medium=readme&utm_campaign=sample15) · [Terms](https://mandatebench.com/terms/) |
 
 Nothing in this repo is paywalled or time-limited: all 15 tasks, answers, labelled distractors and the grader are public under MIT / CC BY 4.0. The paid Full Pack is the remaining 105 tasks, the 17-family coverage and the full provenance document.
 
-## Listed & Verified On (7)
+## Listed On (7)
 
 - **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.bellwetherpartners/mandatebench-mcp)** — `io.github.bellwetherpartners/mandatebench-mcp` v0.1.0 · status `active`
 - **[Glama](https://glama.ai/mcp/servers/bellwetherpartners/mandatebench-sample-15)** — TDQS grade **A · 4.2/5.0** · MIT licence · 3 tools · Deploy enabled
@@ -276,7 +276,7 @@ Pershing Square) + 2 Q2 2026 comparison filings (Appaloosa, Duquesne) = 7 access
 
 ## Full Pack — 120 tasks, $299 one-time
 
-One-time US$299 · one-seat commercial licence for your company · 14-day refund if the data does not match the datasheet · Terms: https://mandatebench.com/terms/ · Product page: https://mandatebench.com/
+One-time US$299 · one-company commercial licence — internal use and CI across your company; no redistribution · 14-day refund if the data does not match the datasheet · Terms: https://mandatebench.com/terms/ · Product page: https://mandatebench.com/?utm_source=github&utm_medium=readme&utm_campaign=sample15
 
 The Full Pack extends this sample to **120 verified tasks across 17 trap families**, built from
 **24 public SEC EDGAR Form 13F filings** (including a Q3 2026 Form 13F-HR/A RESTATEMENT,
