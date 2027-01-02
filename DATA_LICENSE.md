@@ -18,7 +18,7 @@ recognise the MIT licence in `LICENSE`). Both files apply together.
 This repository ships the free 15-task sample only (tasks MB-Q3-2026-001 to
 MB-Q3-2026-015). It does not include the remaining 105 tasks of the MandateBench
 Q3 2026 Full Pack (tasks 016-120) or the full provenance document, which are a
-separate commercial one-seat licence:
+separate one-company commercial licence:
 https://bellwetherpartners.gumroad.com/l/mandatebench
 
 MandateBench is an engineering evaluation artifact. It is not investment,

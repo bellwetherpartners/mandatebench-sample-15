@@ -97,7 +97,7 @@ SCORE 5/15 = 33.3%  ->  FAIL (exit 1)
 | Trap families | 9 | 17 |
 | Filings | 7 public SEC EDGAR Form 13F-HR accessions | 24 filings (incl. a Q3 2026 13F-HR/A restatement) |
 | Grader | `mcp_server.py` (3 tools) + `grade.py` + Agent Skill | Same JSONL schema, same `grade.py` |
-| Licence | Code MIT · sample data CC BY 4.0 | One-seat commercial licence · 14-day refund |
+| Licence | Code MIT · sample data CC BY 4.0 | One-company commercial licence · 14-day refund |
 | Where | Clone this repo — everything below is public | [mandatebench.com](https://mandatebench.com/?utm_source=github&utm_medium=readme&utm_campaign=sample15) · [Gumroad](https://bellwetherpartners.gumroad.com/l/mandatebench?utm_source=github&utm_medium=readme&utm_campaign=sample15) · [Terms](https://mandatebench.com/terms/) |
 
 Nothing in this repo is paywalled or time-limited: all 15 tasks, answers, labelled distractors and the grader are public under MIT / CC BY 4.0. The paid Full Pack is the remaining 105 tasks, the 17-family coverage and the full provenance document.
