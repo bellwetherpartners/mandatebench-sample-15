@@ -146,7 +146,7 @@ Answer `71.54` (or `"71.54%"`) → PASS.
 - **Sample task data** (`sample_tasks_15.jsonl`, `answers_sample_15.jsonl`, `predictions_*.jsonl`): CC BY 4.0 —
   attribution: `MandateBench`.
 - **Underlying SEC EDGAR data:** public domain (U.S. Securities and Exchange Commission).
-- **Full Pack** (120 tasks, tasks 016–120, 17 trap families) is a separate paid product — one-seat commercial
+- **Full Pack** (120 tasks, tasks 016–120, 17 trap families) is a separate paid product — one-company commercial
   licence, not included in this repository: https://mandatebench.com/ · terms: https://mandatebench.com/terms/
 - **Not investment, legal, accounting or tax advice.** MandateBench is an engineering evaluation artifact;
   nothing here is a recommendation to buy or sell any security. MandateBench is not affiliated with,
