@@ -1,5 +1,7 @@
 # MandateBench — Sample 15: grade any AI agent on SEC Form 13F filings
 
+> **Scope and name:** MandateBench (Bellwether Partners) is a **SEC Form 13F deterministic filing-agent grader** — distinct from unrelated projects that also use the name "MandateBench" (for example negotiation or trading-agent compliance benchmarks) and not affiliated with them. This repository grades AI agents on SEC Form 13F filings only.
+
 **Full Pack — 120 tasks · US$299 → https://mandatebench.com/?utm_source=github&utm_medium=readme&utm_campaign=sample15**
 
 **Free local MCP server: 15 verified tasks from real SEC Form 13F filings + one deterministic grader. Point your agent at it and get a PASS/FAIL score with the exact trap it fell into — no API key, no network, no LLM-as-judge.**
@@ -50,6 +52,16 @@ or directly in config:
 ```bash
 python3 mcp_server.py --selftest   # MCP SELFTEST OK - 26 assertions
 ```
+
+**Run the stdio server directly (any MCP client):**
+
+```bash
+python3 mcp_server.py              # JSON-RPC 2.0 over stdin/stdout — exits 0 on EOF
+python3 mcp_server.py --selftest   # MCP SELFTEST OK - 26 assertions
+python3 grade.py --selftest        # SELFTEST OK - 31 assertions
+```
+
+`python3 mcp_server.py` takes no arguments and serves the three tools (`list_tasks`, `get_task`, `grade_submission`) over stdio. `mcp_server.py` needs Python 3.10+; `grade.py` needs Python 3.9+ — both standard library only, no `pip install`.
 
 ## What you get back
 
