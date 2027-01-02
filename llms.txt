@@ -8,7 +8,7 @@
 - [Guardrail & Edge-Case Audit — $1,000 flat · 7-day sprint](mailto:research@mandatebench.com?subject=Guardrail%20Audit%20%241%2C000%20scope%20request): 30 custom deterministic tasks built around your agent (up to 10 public EDGAR filings, up to 2 form types), red-team failure report, and grade.py runner handoff. No system access, no data access, no credentials.
 - [Free 15-task sample + grader](https://github.com/bellwetherpartners/mandatebench-sample-15): tasks MB-Q3-2026-001…015, grade.py, answer files. Runs offline in 10 seconds.
 - [13F Trap Check](https://bellwetherpartners.net/tools/13f-trap-check/): three real traps from Berkshire Hathaway, Appaloosa and Duquesne filings. No sign-up, zero tracking.
-- [Terms of Sale](https://mandatebench.com/terms/): licence (MIT code, CC BY 4.0 sample data, one-seat commercial licence for the $299 Full Pack), 14-day data-match refund, governing law (State of New York) and contact.
+- [Terms of Sale](https://mandatebench.com/terms/): licence (MIT code, CC BY 4.0 sample data, one-company commercial licence for the $299 Full Pack), 14-day data-match refund, governing law (State of New York) and contact.
 
 ## Numbers
 
